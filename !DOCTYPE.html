@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SDG 3 Website</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#9bc48a, #e6f2e1);
+    text-align: center;
+}
+
+/* Sections */
+.section {
+    display: none;
+    padding: 50px;
+}
+
+.active {
+    display: block;
+}
+
+/* Title */
+h1 {
+    font-size: 50px;
+    color: #2d4d2a;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    background: #6fae63;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Content box */
+.box {
+    background: #cfe3c6;
+    padding: 20px;
+    margin: 20px auto;
+    width: 60%;
+    border-radius: 10px;
+}
+
+/* Arabic */
+.arabic {
+    direction: rtl;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="section active">
+
+    <h1>SDG 3</h1>
+
+    <div class="box">
+        <h2>Good Health and Well-being</h2>
+        <p>
+        SDG 3 aims to ensure healthy lives and well-being for everyone at all ages.
+        It focuses on reducing deaths, preventing diseases, and improving health.
+        </p>
+    </div>
+
+    <button onclick="goToPage2()">Next ➡</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+<div id="page2" class="section">
+
+    <h1>Importance of SDG-3</h1>
+
+    <button onclick="showEnglish()">English</button>
+    <button onclick="showArabic()">العربية</button>
+
+    <div id="content" class="box"></div>
+
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+
+</div>
+
+
+<script>
+
+/* Navigation */
+function goToPage2() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function goBack() {
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+}
+
+/* English */
+function showEnglish() {
+    const content = document.getElementById("content");
+    content.classList.remove("arabic");
+
+    content.innerHTML = `
+    SDG 3 is important because it helps people live longer and healthier lives by preventing diseases and improving healthcare.
+    It focuses on both physical and mental well-being, making life better for individuals and communities.
+    By ensuring healthcare for everyone, it also supports education, work, and overall development.
+    `;
+}
+
+/* Arabic */
+function showArabic() {
+    const content = document.getElementById("content");
+    content.classList.add("arabic");
+
+    content.innerHTML = `
+    يُعد الهدف الثالث من أهداف التنمية المستدامة مهمًا لأنه يساعد الناس على العيش لفترة أطول وبصحة أفضل من خلال الوقاية من الأمراض وتحسين الرعاية الصحية.
+    كما يركز على الصحة الجسدية والنفسية، مما يجعل الحياة أفضل للأفراد والمجتمعات.
+    ومن خلال توفير الرعاية الصحية للجميع، فإنه يدعم التعليم والعمل والتنمية بشكل عام.
+    `;
+}
+
+</script>
+
+</body>
+</html>
